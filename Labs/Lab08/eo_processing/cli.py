@@ -61,7 +61,9 @@ def main(argv=None):
     sp=sub.add_parser("run");sp.add_argument("--manifest",required=True);sp.add_argument("--retry-failed",action="store_true");sp.add_argument("--reason");sp.add_argument("--simulate",choices=("crash-before-publish","interrupt-before-publish"))
     sp=sub.add_parser("status");sp.add_argument("--manifest",required=True);sp.add_argument("--out")
     sp=sub.add_parser("assess");sp.add_argument("--manifest",required=True);sp.add_argument("--minimum-valid-fraction",type=float,help="Override the batch QC coverage threshold");sp.add_argument("--minimum-coherence",type=float,help="Override the InSAR coherence threshold")
+    sp.add_argument("--analysis-config", help="InSAR AOI, reference box and transect for existing outputs")
     sp=sub.add_parser("report");sp.add_argument("--manifest",required=True);sp.add_argument("--out",required=True);sp.add_argument("--compare",help="Second assessed InSAR manifest for the same pair")
+    sp.add_argument("--analysis-config", help="InSAR analysis configuration used for assessment")
     sp=sub.add_parser("reconcile");sp.add_argument("--manifest",required=True);sp.add_argument("--attempt",required=True);sp.add_argument("--reason",required=True)
     args=p.parse_args(argv)
     try:
@@ -90,11 +92,12 @@ def main(argv=None):
                 if args.out:
                     write_json(args.out, result)
             elif command == "assess":
-                result = insar_report.assess(args.manifest, args.minimum_coherence, args.minimum_valid_fraction)
+                result = insar_report.assess(args.manifest, args.minimum_coherence, args.minimum_valid_fraction,
+                                             analysis_config=args.analysis_config)
             elif command == "reconcile":
                 result = insar.reconcile(args.manifest, args.attempt, args.reason)
             else:
-                result = insar_report.report(args.manifest, args.out, args.compare)
+                result = insar_report.report(args.manifest, args.out, args.compare, analysis_config=args.analysis_config)
         elif command=="prepare":
             from .workflow import prepare_live
             result=prepare_live(args.config,args.workspace,args.database)
@@ -119,11 +122,15 @@ def main(argv=None):
         elif command=="reconcile":
             result=reconcile(args.manifest,args.attempt,args.reason)
         elif command=="assess":
+            if args.analysis_config:
+                raise ValueError("--analysis-config requires an InSAR manifest")
             if args.minimum_coherence is not None:
                 raise ValueError("--minimum-coherence requires an InSAR manifest")
             from .qc import assess
             result=assess(args.manifest,args.minimum_valid_fraction)
         elif command in ("status","report"):
+            if command == "report" and args.analysis_config:
+                raise ValueError("--analysis-config requires an InSAR manifest")
             if command == "report" and args.compare:
                 raise ValueError("--compare requires an InSAR manifest")
             from .reporting import status,report
