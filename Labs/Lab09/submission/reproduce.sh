@@ -15,7 +15,7 @@ mkdir "$p"
 cp -r Krakow/config Krakow/inputs "$p/"
 native() { python -m eo_processing "$@"; }
 container() {
-  docker run --rm --network none --user "$(id -u):$(id -g)" \
+  docker run --rm --platform linux/amd64 --network none --user "$(id -u):$(id -g)" \
     --env "EO_PROCESSING_IMAGE_ID=$image" \
     --mount "type=bind,source=$p,target=/project" \
     --mount "type=bind,source=$p/inputs,target=/project/inputs,readonly" \

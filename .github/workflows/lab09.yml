@@ -1,0 +1,39 @@
+name: Lab09 Krakow reproducibility
+on:
+  push:
+    branches: [labs-07-09]
+    paths: ['.github/workflows/lab09.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Labs/Lab09
+            Labs/eo-processing
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install native package and build course image
+        run: |
+          python -m pip install ./Labs/eo-processing
+          docker build --platform linux/amd64 -t eo-processing:1.4.0 Labs/eo-processing
+      - name: Run both environments and verify relocation
+        run: |
+          bash Labs/Lab09/submission/reproduce.sh --docker
+          cat Labs/Lab09/lab09.*/comparison.json
+          cat Labs/Lab09/lab09.*/verified_attempt.txt
+          cat Labs/Lab09/lab09.*/threshold_results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lab09-results
+          path: |
+            Labs/Lab09/lab09.*/*.json
+            Labs/Lab09/lab09.*/verified_attempt.txt
+          if-no-files-found: error
