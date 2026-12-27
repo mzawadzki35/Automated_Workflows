@@ -62,7 +62,8 @@ jobs:
                   raise SystemExit(op+' unavailable: '+(p.stdout+p.stderr)[-600:])
               print(op,'OK',flush=True)
           PY
-          snaphu -h
+          snaphu -h > snaphu-help.txt 2>&1 || grep -iq usage snaphu-help.txt
+          head -5 snaphu-help.txt
           df -h .
       - name: Process, reassess, and export evidence
         if: env.MODE != 'probe'
