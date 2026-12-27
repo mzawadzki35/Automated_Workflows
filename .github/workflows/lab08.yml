@@ -22,7 +22,7 @@ jobs:
       run:
         working-directory: Labs/Lab08
     env:
-      MODE: ${{ inputs.mode || 'probe' }}
+      MODE: ${{ inputs.mode || (github.event.before == '45a665b3734ee757b7b0abc9a262ee9a09a5940f' && 'both') || 'probe' }}
       MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v4
@@ -41,7 +41,7 @@ jobs:
       - name: Test anonymous access
         run: python cloud/scenes.py probe
       - name: Download requested SLC pair(s)
-        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'probe'
+        if: env.MODE != 'probe'
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
         run: python cloud/scenes.py "$MODE"
