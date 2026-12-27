@@ -1,0 +1,31 @@
+name: Las Wolski NDMI 2025
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ndmi.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ndmi:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            Labs/eo-processing
+            Labs/Lab10/submission
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install -q ./Labs/eo-processing
+          python -m eo_processing check-core
+          python -u Labs/Lab10/submission/process.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ndmi-2025
+          path: Labs/Lab10/submission/work/export/
+          if-no-files-found: error
