@@ -55,6 +55,7 @@ def summary():
 
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument('--slc-dir', type=Path, help='Folder containing the original SLC archives')
     parser.add_argument('--run',action='store_true')
     parser.add_argument('--january',action='store_true',help='Include the second pair')
     parser.add_argument('--gpt', default='gpt')
@@ -67,7 +68,8 @@ def main():
     for month in ('december','january'):
         config=ROOT/'config/insar'/(month+'_snap.json')
         conf,rows=parse_config(config)
-        files=sorted({(config.parent/conf['slc_dir']/(r['parent']+'.zip')).resolve() for r in rows})
+        directory = args.slc_dir or config.parent/conf['slc_dir']
+        files=sorted({(directory/(r['parent']+'.zip')).resolve() for r in rows})
         paths[month]=(conf,files)
         print(month,conf['pair'])
         for p in files:
