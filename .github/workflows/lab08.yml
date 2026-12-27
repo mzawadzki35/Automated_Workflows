@@ -1,0 +1,83 @@
+name: Lab08 Katowice InSAR
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lab08.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Probe tools or process authenticated scenes
+        type: choice
+        options: [probe, december, both]
+        default: probe
+        required: true
+permissions:
+  contents: read
+jobs:
+  katowice:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    defaults:
+      run:
+        working-directory: Labs/Lab08
+    env:
+      MODE: ${{ inputs.mode || 'probe' }}
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: Labs/Lab08
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Course environment
+        run: |
+          python -m pip install -q -r requirements.txt 'asf-search>=10,<16'
+          python -m eo_processing check-core
+          python submission/profile.py
+          cat submission/profile.csv
+      - name: Test anonymous access
+        run: python cloud/scenes.py probe
+      - name: Download requested SLC pair(s)
+        if: github.event_name == 'workflow_dispatch' && inputs.mode != 'probe'
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+        run: python cloud/scenes.py "$MODE"
+      - name: Install ESA SNAP and compile SNAPHU
+        run: bash cloud/setup.sh
+      - name: Check SNAP operators and SNAPHU
+        run: |
+          python submission/katowice.py
+          python - <<'PY'
+          from eo_processing.insar import snap_environment
+          from shutil import which
+          import subprocess
+          e=snap_environment({k:which(k) for k in ('gpt','snaphu')})
+          print('SNAP modules:',len(e['gpt']['module_jars']))
+          for op in ('TOPSAR-Split','Back-Geocoding','Interferogram','SnaphuExport','SnaphuImport','Terrain-Correction'):
+              p=subprocess.run(['gpt',op,'-h'],capture_output=True,text=True,timeout=120)
+              if p.returncode or op not in p.stdout+p.stderr:
+                  raise SystemExit(op+' unavailable: '+(p.stdout+p.stderr)[-600:])
+              print(op,'OK',flush=True)
+          PY
+          snaphu -h
+          df -h .
+      - name: Process, reassess, and export evidence
+        if: env.MODE != 'probe'
+        run: |
+          opts=()
+          if [[ $MODE == both ]]; then opts+=(--january); fi
+          python submission/katowice.py --run "${opts[@]}"
+          cat work/katowice/evidence/qc.csv
+      - uses: actions/upload-artifact@v4
+        if: always() && env.MODE != 'probe'
+        with:
+          name: Lab08-Katowice
+          path: |
+            Labs/Lab08/work/katowice/evidence/
+            Labs/Lab08/work/katowice/report_southwest*/
+            Labs/Lab08/work/katowice/catalogue.sqlite
+            Labs/Lab08/work/katowice/*.json
+          if-no-files-found: warn
