@@ -1,0 +1,88 @@
+{
+  "contract": "optical-product-v1",
+  "request_id": "request-569bc2155759918a940b0e710f18b9442be225b4bcb5d6ccca15673b233b336c",
+  "attempt_id": "attempt-19a5259e341a42b3ab3618b6e1675c24",
+  "metrics": {
+    "aoi_pixels": 11943,
+    "grid_pixels": 12540,
+    "raw_valid_pixels": 11943,
+    "raw_valid_fraction": 1.0,
+    "clear_input_pixels": 11751,
+    "clear_input_fraction": 0.9839236372770661,
+    "scl_counts_in_aoi": {
+      "0": 0,
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "4": 11477,
+      "5": 206,
+      "6": 68,
+      "7": 192,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0
+    },
+    "cloud_screened": true,
+    "mask_policy": "scl",
+    "excluded_scl": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "reflectance_resampling": "average",
+    "minimum_input_coverage": 0.999,
+    "scl_resampling": "nearest",
+    "pixel_area_m2": 400.0,
+    "area_convention": "projected UTM grid area; pixel centers inside AOI",
+    "valid_pixels": 11751,
+    "valid_fraction": 0.9839236372770661,
+    "denominator_or_product_rejected_pixels": 0,
+    "minimum": -0.2082752138376236,
+    "maximum": 0.5577032566070557,
+    "mean": 0.36214563250541687,
+    "outside_nominal_range": 0,
+    "product_metrics": {
+      "mean_ndmi": 0.36214563250541687
+    }
+  },
+  "grid": {
+    "crs": "EPSG:32634",
+    "transform": [
+      20,
+      0,
+      416920,
+      0,
+      -20,
+      5545960
+    ],
+    "shape": [
+      114,
+      110
+    ],
+    "aoi_bbox": [
+      19.84,
+      50.04,
+      19.87,
+      50.06
+    ]
+  },
+  "layers": {
+    "index": {
+      "filename": "index.tif",
+      "sha256": "39190bb0316c1dd878b8174274f8aadae739b364cb3f418a86a5daa3498e27ad",
+      "size_bytes": 41796
+    },
+    "valid_mask": {
+      "filename": "valid_mask.tif",
+      "sha256": "1e662095cef7accbbbaf894373a499eab664b04db2e1887eee39876178347e06",
+      "size_bytes": 1661
+    }
+  }
+}

@@ -1,0 +1,49 @@
+weekly UTC [2025-06-02, 2025-06-09)
+Q1. Which scenes were usable this week?
+acquired_at           state     valid_pixels  aoi_pixels  pct    ndmi    attempt_id                              
+--------------------  --------  ------------  ----------  -----  ------  ----------------------------------------
+2025-06-02T09:41:10Z  rejected  0             11943       0.0            attempt-3f5df27737664dc983d046d5e3c3debb
+2025-06-04T09:46:37Z  rejected  239           11943       2.0            attempt-c04542c07eec477ca00940329eb6c7b3
+2025-06-05T09:56:38Z  accepted  11751         11943       98.39  0.3621  attempt-19a5259e341a42b3ab3618b6e1675c24
+2025-06-07T09:40:30Z  rejected  0             11943       0.0            attempt-65d1087a8ff0401ea9ad9d7928e21944
+2025-06-07T09:50:44Z  rejected  41            11943       0.34           attempt-71d86bd20f1941388011fdd5d251330e
+
+Q2. Latest accepted observation, including earlier weeks.
+day         age_days  ndmi    attempt_id                                status 
+----------  --------  ------  ----------------------------------------  -------
+2025-06-05  3         0.3621  attempt-19a5259e341a42b3ab3618b6e1675c24  current
+
+monthly UTC [2025-06-01, 2025-07-01)
+Q1. Scene counts by decision and dominant exclusion group.
+state     loss_group      scenes  dates
+--------  --------------  ------  -----
+rejected  cloud / shadow  11      9    
+accepted  usable          6       6    
+
+Q2. Long gaps ending in this month. Include the previous usable date.
+previous_day  day         gap_days
+------------  ----------  --------
+2025-05-21    2025-06-05  15      
+
+quarterly UTC [2025-04-01, 2025-07-01)
+Q1. Sampling and sensitivity to raising coverage from 70% to 90%.
+month    expected_dates  usable  stricter  sampling  
+-------  --------------  ------  --------  ----------
+2025-04  15              5       5         sufficient
+2025-05  16              2       2         sparse    
+2025-06  15              6       5         sufficient
+
+yearly UTC [2025-01-01, 2026-01-01)
+Q1. Coverage of the annual sampling calendar, including months without data.
+quarter  expected_dates  usable_dates  sparse_months  comparison
+-------  --------------  ------------  -------------  ----------
+1        38              13            2025-01        withhold  
+2        46              13            2025-05        withhold  
+3        45              19                           eligible  
+4        44              9             2025-12        withhold  
+
+Q2. Count dates separately from overlapping scenes.
+expected_scenes  expected_dates  accepted_scenes  usable_dates
+---------------  --------------  ---------------  ------------
+201              173             62               54          
+

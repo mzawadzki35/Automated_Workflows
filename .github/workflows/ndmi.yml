@@ -1,8 +1,5 @@
 name: Las Wolski NDMI 2025
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/ndmi.yml']
   workflow_dispatch:
 permissions:
   contents: read

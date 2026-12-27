@@ -1,0 +1,73 @@
+Weekly period 2025-08-11 through 2025-08-17 (UTC)
+
+Q1. What did each acquisition this week give us?
+day         state     usable_of_site  coverage_pct  candidate_pct
+----------  --------  --------------  ------------  -------------
+2025-08-11  accepted  9235 / 9235     100.0         0.36         
+2025-08-13  rejected  0 / 9235        0.0                        
+2025-08-16  rejected  5 / 9235        0.05                       
+
+Q2. Which accepted result is the latest at the close of the week, and is it still current?
+last_accepted  age_days  freshness  candidate_pct
+-------------  --------  ---------  -------------
+2025-08-11     6         current    0.36         
+
+Monthly period 2025-08-01 through 2025-08-31 (UTC)
+
+Q1. How many scenes were accepted, and what removed the rest?
+result           scenes  mean_coverage_pct
+---------------  ------  -----------------
+Accepted         5       97.7             
+Cloud or shadow  3       0.0              
+
+Q2. How long did we wait between usable dates?
+day         previous_accepted  days_without_update
+----------  -----------------  -------------------
+2025-08-01                                        
+2025-08-06  2025-08-01         4                  
+2025-08-11  2025-08-06         4                  
+2025-08-26  2025-08-11         14                 
+2025-08-31  2025-08-26         4                  
+
+Quarterly period 2025-07-01 through 2025-09-30 (UTC)
+
+Q1. Usable dates and signal dates in each month of the quarter.
+month    scenes  usable_dates  signal_dates
+-------  ------  ------------  ------------
+2025-07  8       4             2           
+2025-08  8       5             1           
+2025-09  8       4             0           
+
+Q2. Which accepted dates would trigger an inspection?
+day         candidate_pct  candidate_km2  coverage_pct
+----------  -------------  -------------  ------------
+2025-07-12  13.38          0.4728         95.63       
+2025-07-24  17.93          0.6624         100.0       
+2025-08-26  45.26          1.48           88.52       
+
+Yearly period 2025-01-01 through 2025-12-31 (UTC)
+
+Q1. Scenes and usable dates in each month of the year.
+month    scenes  usable_dates
+-------  ------  ------------
+2025-01  6       0           
+2025-02  6       1           
+2025-03  7       2           
+2025-04  8       4           
+2025-05  8       2           
+2025-06  7       2           
+2025-07  8       4           
+2025-08  8       5           
+2025-09  8       4           
+2025-10  7       5           
+2025-11  8       2           
+2025-12  8       2           
+
+Q2. Usable dates per quarter, this year against the year before.
+quarter  previous_year  this_year
+-------  -------------  ---------
+Q1       8              3        
+Q2       10             8        
+Q3       10             13       
+Q4       4              9        
+

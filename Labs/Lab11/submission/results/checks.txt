@@ -1,0 +1,2 @@
+Passed: integrity, withheld values, date counts, all cadences, lookback, missing and stale cases.
+Replay with 5 June missing at 8 June close: ('2025-05-21', 18, 0.3998, 'attempt-aff8913be4074864922d479d21bd719a', 'stale')
