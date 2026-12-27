@@ -1,5 +1,7 @@
 # Lab 08 · Katowice southwest
 
+[Run Lab08 in GitHub Actions](../cloud/README.md) · [Open workflow](https://github.com/mzawadzki35/Automated_Workflows/actions/workflows/lab08.yml)
+
 **Sentinel-1B · 8–20 December 2019 · ascending track 175 · IW2 · VV**
 
 The corrected SNAP demonstration provides 226 relative line-of-sight (LOS) values along a 300-point transect. The 74 gaps must remain unobserved. The profile covers 75.33% of the sample locations. The QC criterion of 15% uses all pixels in the analysis area as its denominator, so the profile alone cannot establish the QC outcome.
