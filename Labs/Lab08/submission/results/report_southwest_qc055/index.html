@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Katowice InSAR</title>
+        <style>body{font:16px system-ui;background:#f4f5f1;color:#172824;max-width:1150px;margin:2rem auto;padding:0 1rem}
+        img{max-width:100%}th,td{text-align:left;padding:.45rem .8rem;border-bottom:1px solid #c7d2cd}
+        section{padding:1rem 0}a{color:#12544c}</style><h1>Katowice InSAR</h1>
+        <p>Positive displacement is toward the sensor. The reference area sets the relative zero.
+        Green dots on the LOS map mark valid transect samples. The table of samples gives a reason
+        for each missing value in the profile.</p>
+        <img src="maps.webp" alt="Wrapped phase, coherence and relative LOS maps with transect">
+        <img src="transect.png" alt="Relative LOS displacement along the transect">
+        <p><a href="transect.csv">Transect samples</a></p><section><h2>SNAP</h2><p>2019-12-08 to 2019-12-20 · 12 days</p><p>accepted. Coverage meets the recorded rule. Inspect the phase and transect.</p>
+        <p>Attempt attempt-80591254434d48389e2bd5b55a6d0ebe. Coherence at least 0.55.
+        Usable AOI fraction 38.5%. Reference pixels 3030.
+        Unwrapping component 7. Excluded seam pixels 0.</p>
+        <p>139 of 300 transect samples have referenced LOS values. Excluded samples (63 no unwrapped los, 86 below coherence threshold, 12 different component).</p>
+        <table><thead><tr><th>Stage</th><th>State</th><th>Seconds</th></tr></thead><tbody><tr><td>split_orbit · 2019-12-08</td><td>ran</td><td>18.83</td></tr><tr><td>split_orbit · 2019-12-20</td><td>ran</td><td>16.14</td></tr><tr><td>wrapped</td><td>ran</td><td>604.44</td></tr><tr><td>filter_subset</td><td>ran</td><td>22.81</td></tr><tr><td>snaphu</td><td>ran</td><td>347.51</td></tr><tr><td>import_and_terrain_correction</td><td>ran</td><td>37.15</td></tr></tbody></table>
+        <p>Archived report. The processing database is available <a href="../catalogue.sqlite">here</a>. Source GeoTIFFs and logs remained on the temporary runner.</p></section></html>

@@ -1,44 +1,44 @@
 # Lab 08 · Katowice southwest
 
-[Run Lab08 in GitHub Actions](../cloud/README.md) · [Open workflow](https://github.com/mzawadzki35/Automated_Workflows/actions/workflows/lab08.yml)
+**Mikołaj Zawadzki · Sentinel-1B · ascending track 175 · IW2 · VV · bursts 6–7**
 
-**Sentinel-1B · 8–20 December 2019 · ascending track 175 · IW2 · VV**
+[Processing run](https://github.com/mzawadzki35/Automated_Workflows/actions/runs/52140346087) · [SQLite catalogue](results/catalogue.sqlite) · [SQL queries](../lab-insar/queries.sql) · [QC output](results/evidence/qc.csv) · [Stage history](results/evidence/stages.csv)
 
-The corrected SNAP demonstration provides 226 relative line-of-sight (LOS) values along a 300-point transect. The 74 gaps must remain unobserved. The profile covers 75.33% of the sample locations. The QC criterion of 15% uses all pixels in the analysis area as its denominator, so the profile alone cannot establish the QC outcome.
+Both pairs completed in SNAP on GitHub Actions. I assessed the 8–20 December 2019 interferogram twice using the same southwest area, reference box and north–south transect. The threshold change removed 37,803 usable pixels and 86 profile samples. Both assessments passed the 15% minimum coverage rule.
 
-![Wrapped phase in radians, coherence and relative LOS in mm](maps.webp)
+| Minimum coherence | Assessment ID | Usable pixels / 170,910 | AOI coverage | Valid profile samples | Decision |
+|---|---:|---:|---:|---:|---|
+| 0.05 | 1 | 103,522 | 60.57% | 225 / 300 | Accepted |
+| 0.55 | 2 | 65,719 | 38.45% | 139 / 300 | Accepted |
 
-![North to south LOS profile in mm against distance in km](transect.webp)
+## December maps and profile
 
-*Instructor demonstration, 8–20 December 2019. The gold line marks the transect and green dots mark valid samples.*
+**8–20 December 2019 · coherence ≥ 0.05.** The gold line runs south at 18.532° E from 50.049° N to 50.012° N. Green marks show usable samples. Phase is in radians, coherence is dimensionless and relative line-of-sight displacement is in millimetres.
 
-## Reading the maps and profile
+![SNAP maps at 0.05](results/report_southwest/maps.webp)
 
-The gold transect runs south along 18.532° E from 50.049° N to 50.012° N. The first 0.8 km stays close to the reference, with a small positive excursion. A dark band in the coherence map coincides with the long gap around 0.9–1.5 km. The wrapped phase looks noisy there. A gap may reflect weak coherence, missing unwrapped LOS or a different connected component. The exact reason for each point requires the original transect.csv.
+![LOS profile at 0.05](results/report_southwest/transect.png)
 
-Around 1.8 km, the line reaches approximately −35 mm and then gradually returns to around −7 mm by 3.0 km. Farther south, a tight fringe pattern and a red patch coincide with a short segment reaching approximately −87 mm near 3.7 km. Its proximity to a gap warrants checking the component labels and another date pair before interpreting the magnitude. Negative LOS indicates relative motion away from the sensor under the course convention. A single viewing direction does not establish vertical subsidence.
+**Same pair and geometry · coherence ≥ 0.55**
 
-## Why the first profile was blank
+![SNAP maps at 0.55](results/report_southwest_qc055/maps.webp)
 
-The original reference selected a connected component that did not cover the transect. Across a decorrelated boundary the unwrapping cannot reliably fix the relative number of phase cycles. The updated analysis selects the most frequent eligible component inside a local reference box and subtracts its median LOS. A different area, reference, transect and coherence cutoff were used together. The improvement cannot be attributed to the cutoff alone.
+![LOS profile at 0.55](results/report_southwest_qc055/transect.png)
 
-| Setting | Original | Southwest |
-|---|---|---|
-| Minimum coherence | 0.35 | 0.05 |
-| Minimum usable AOI fraction | 0.15 | 0.15 |
-| Reference box, west/south/east/north | 18.450, 50.113, 18.485, 50.140 | 18.526, 50.046, 18.536, 50.055 |
-| Profile | Long oblique line | Local north–south line |
+[Profile data at 0.05](results/report_southwest/transect.csv) · [Profile data at 0.55](results/report_southwest_qc055/transect.csv)
 
-## SQLite evidence
+At both thresholds 63 samples have no unwrapped LOS and 12 belong to another component. The gap from 0.88 to 1.50 km has no unwrapped LOS. Raising the threshold removes another 86 samples for low coherence, including the stretch from 0.70 to 0.87 km. A gap does not imply zero displacement.
 
-[SQLite database](profile.sqlite) · [Query](profile.sql) · [Output](profile.csv) · [Rebuild](profile.py)
+Near the southern end the minimum is −86.85 mm at 3.675 km for 0.05 and −86.50 mm at 3.689 km for 0.55. Negative LOS indicates relative motion away from the sensor. The strongest negative signal persists under stricter screening, but a single viewing direction cannot establish vertical subsidence. I would compare another pair and inspect the component boundaries before interpreting it as ground motion.
 
-The standalone table records the two supplied configurations and the count printed on the instructor’s plot. Unknown original counts are NULL. This documents the QC settings independently of the course catalogue. No run ID, processing status or separate 0.55 result was supplied.
+## Processing evidence
 
-## Reassessment of existing outputs
+Query 1 returns the same processing attempt for both assessments, `attempt-80591254434d48389e2bd5b55a6d0ebe`. The reference component stayed at 7. The reference median changed from −1.468 to −1.479 mm as the reference sample count fell from 5,263 to 3,030. Changing the coherence estimation window would require new processing.
 
-The instructor’s Southwest update is included in Lab08. Run `python submission/profile.py` to recreate the table. On a machine with the existing December workspace, run `python submission/katowice.py --reassess`. If January is current, add `--manifest work/katowice/<saved-December-manifest>.json` using the actual saved name. This runs assess and report at 0.05 and 0.55 for the same geometry and exports evidence from the original catalogue. No new interferogram is needed.
+Query 2 shows that the 20 December 2019–1 January 2020 pair, `attempt-6bf0866197594bef906cd656ed95b423`, reused the 20 December split and orbit correction (0.202 s). It processed 1 January separately and repeated interferogram formation, filtering, unwrapping and terrain correction.
 
-At 0.55 fewer samples should survive if the dominant component stays fixed. The processing attempt should remain the same. A change to the coherence window would change the product itself. For the second pair, the 20 December split and orbit step is eligible for reuse. Confirm the actual state in stages.csv before claiming reuse.
+The [December manifest](results/snap-27e7c9f505a7.json) and [January manifest](results/snap-269fa9032767.json) preserve run metadata. Absolute paths in the database and manifests refer to the temporary runner. Raw scenes and GeoTIFFs are excluded. The exported HTML reports use lossless WebP maps and local links.
 
-For a new run, the first join in overview.xml is Align (Back-Geocoding). With the original SLC archives, SNAP GPT and SNAPHU installed, use `python submission/katowice.py --run --january` from Lab08. The analysis above uses the instructor's demonstration and does not claim a new SAR run.
+[Run in GitHub Actions](../cloud/README.md) · [Instructor demonstration and earlier comparison](demonstration.md)
+
+The demonstration has 226 valid samples at 0.05. The table above uses the 225 valid samples from this run. The separate profile.sqlite file records only the demonstration.

@@ -1,0 +1,13 @@
+attempt_id,secondary_day,stage,acquisition,state,seconds,reused_gslcs
+attempt-80591254434d48389e2bd5b55a6d0ebe,2019-12-20,split_orbit,2019-12-08,ran,18.829,
+attempt-80591254434d48389e2bd5b55a6d0ebe,2019-12-20,split_orbit,2019-12-20,ran,16.136,
+attempt-80591254434d48389e2bd5b55a6d0ebe,2019-12-20,wrapped,,ran,604.443,
+attempt-80591254434d48389e2bd5b55a6d0ebe,2019-12-20,filter_subset,,ran,22.806,
+attempt-80591254434d48389e2bd5b55a6d0ebe,2019-12-20,snaphu,,ran,347.506,
+attempt-80591254434d48389e2bd5b55a6d0ebe,2019-12-20,import_and_terrain_correction,,ran,37.154,
+attempt-6bf0866197594bef906cd656ed95b423,2020-01-01,split_orbit,2019-12-20,reused,0.202,
+attempt-6bf0866197594bef906cd656ed95b423,2020-01-01,split_orbit,2020-01-01,ran,16.151,
+attempt-6bf0866197594bef906cd656ed95b423,2020-01-01,wrapped,,ran,572.629,
+attempt-6bf0866197594bef906cd656ed95b423,2020-01-01,filter_subset,,ran,23.228,
+attempt-6bf0866197594bef906cd656ed95b423,2020-01-01,snaphu,,ran,372.827,
+attempt-6bf0866197594bef906cd656ed95b423,2020-01-01,import_and_terrain_correction,,ran,36.963,

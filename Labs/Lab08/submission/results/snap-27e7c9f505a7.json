@@ -1,0 +1,227 @@
+{
+  "workflow": "insar-pair-v1",
+  "batch_id": "batch-27e7c9f505a7890b897e77999da7fc4d164ee0165e329c03810a50b299387392",
+  "frozen": {
+    "members": [
+      {
+        "member_id": "snap",
+        "request_id": "request-948aa512a31203c5827b3281107e2e1ec2c73da70d53cd32cb2e03a582beedb0",
+        "spec": {
+          "stage": "insar-pair-v1",
+          "backend": "snap",
+          "parameters": {
+            "dem": "SRTM 1Sec HGT",
+            "coh_range": 10,
+            "coh_azimuth": 3,
+            "goldstein_alpha": 1.0,
+            "subset": [
+              8958,
+              50,
+              8293,
+              2751
+            ],
+            "pixel_spacing_m": 14.0,
+            "threads": 4,
+            "snaphu_tile_rows": 4,
+            "snaphu_tile_cols": 4,
+            "snaphu_overlap": 200
+          },
+          "pair": {
+            "reference": "2019-12-08",
+            "secondary": "2019-12-20"
+          },
+          "inventory": [
+            {
+              "date": "2019-12-08",
+              "parent": "S1B_IW_SLC__1SDV_20191208T163422_20191208T163449_019276_024651_E2F6",
+              "burst_id": "175_374034_IW2",
+              "asf_index": 5,
+              "snap_index": 6,
+              "granule": "S1_374034_IW2_20191208T163436_VV_E2F6-BURST",
+              "concept": "G3040234894-ASF",
+              "orbit": 19276,
+              "url": "https://sentinel1-burst.asf.alaska.edu/S1B_IW_SLC__1SDV_20191208T163422_20191208T163449_019276_024651_E2F6/IW2/VV/5.tiff"
+            },
+            {
+              "date": "2019-12-08",
+              "parent": "S1B_IW_SLC__1SDV_20191208T163422_20191208T163449_019276_024651_E2F6",
+              "burst_id": "175_374035_IW2",
+              "asf_index": 6,
+              "snap_index": 7,
+              "granule": "S1_374035_IW2_20191208T163438_VV_E2F6-BURST",
+              "concept": "G3040234909-ASF",
+              "orbit": 19276,
+              "url": "https://sentinel1-burst.asf.alaska.edu/S1B_IW_SLC__1SDV_20191208T163422_20191208T163449_019276_024651_E2F6/IW2/VV/6.tiff"
+            },
+            {
+              "date": "2019-12-20",
+              "parent": "S1B_IW_SLC__1SDV_20191220T163421_20191220T163448_019451_024BE6_79C7",
+              "burst_id": "175_374034_IW2",
+              "asf_index": 5,
+              "snap_index": 6,
+              "granule": "S1_374034_IW2_20191220T163435_VV_79C7-BURST",
+              "concept": "G3039465527-ASF",
+              "orbit": 19451,
+              "url": "https://sentinel1-burst.asf.alaska.edu/S1B_IW_SLC__1SDV_20191220T163421_20191220T163448_019451_024BE6_79C7/IW2/VV/5.tiff"
+            },
+            {
+              "date": "2019-12-20",
+              "parent": "S1B_IW_SLC__1SDV_20191220T163421_20191220T163448_019451_024BE6_79C7",
+              "burst_id": "175_374035_IW2",
+              "asf_index": 6,
+              "snap_index": 7,
+              "granule": "S1_374035_IW2_20191220T163438_VV_79C7-BURST",
+              "concept": "G3039465532-ASF",
+              "orbit": 19451,
+              "url": "https://sentinel1-burst.asf.alaska.edu/S1B_IW_SLC__1SDV_20191220T163421_20191220T163448_019451_024BE6_79C7/IW2/VV/6.tiff"
+            }
+          ],
+          "aoi_bbox": [
+            18.44,
+            49.995,
+            18.8,
+            50.19
+          ],
+          "processor": {
+            "code": {
+              "insar.py": "921c261d2d49276fa0a0be0da65af54b0b5cdc5632040da9517bf5be4c495b09",
+              "insar_backends.py": "b26f121f03e410c800a55e2851fac72f74bdd4d245877466fd46f65e62995244"
+            },
+            "graphs": {
+              "clip.xml": {
+                "size_bytes": 807,
+                "sha256": "a17355dcaa2d46a4025fe03f8e44e9e8fbb09658379930854c76e2cd6d022b7f"
+              },
+              "filter.xml": {
+                "size_bytes": 1209,
+                "sha256": "f5f57d76c7a13338da62814554eca328a6a2558bb7d118365993ad7c3598404d"
+              },
+              "filter_explicit_alpha.xml": {
+                "size_bytes": 1273,
+                "sha256": "5573b251ceb4539d37c442efb66ac75edc6510b86f5ed1e6f1d8cdcabdfe6ea2"
+              },
+              "overview.xml": {
+                "size_bytes": 5893,
+                "sha256": "d648ac2aa1429fdf998cc6c18820c90405d43017d5a7648a9adaaf6b0e9db0ad"
+              },
+              "snaphu_export.xml": {
+                "size_bytes": 893,
+                "sha256": "4487542597a196e72006beeead40e105b2a295c3981cff2831f57677fc8ff059"
+              },
+              "snaphu_import.xml": {
+                "size_bytes": 1048,
+                "sha256": "6038ea641edda8c41cf1e67f319ac25c2afb317f0983269c3abda2c9f509275a"
+              },
+              "split.xml": {
+                "size_bytes": 1275,
+                "sha256": "ce5992a4cc60c2ddd3541940c95c2be695c39a03c9fa89f978fc54bb8a65c7fd"
+              },
+              "terrain.xml": {
+                "size_bytes": 1022,
+                "sha256": "821d15baa6e87eb5b8f88206a072805ba0d49ba2eb3f2d01540993c0ac81ec6f"
+              },
+              "wrapped.xml": {
+                "size_bytes": 2590,
+                "sha256": "849f2b2b2fd8069a4b867c037112a95134b76529846ba6b3cec9e93e7642e64d"
+              }
+            }
+          },
+          "backend_environment": {
+            "gpt": {
+              "launcher_sha256": "891500846c988c654cebac1317e3e4e40a804883e8d8f25e3f90e6ff5c8be949",
+              "module_jars": [
+                "microwavetbx/modules/docs/eu-esa-microwavetbx-sar-io.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-microwavetbx-kit.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-microwavetbx-rcp.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-cloud.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-commons.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-io-ephemeris-ui.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-io-ephemeris.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-io-gdal.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-io.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-analysis-ui.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-calibration-ui.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-calibration.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-feature-extraction-ui.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-feature-extraction.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-insar-ui.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-insar.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-sar-processing-ui.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-sar-processing.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-sentinel1-ui.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-sentinel1.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-utilities-ui.jar",
+                "microwavetbx/modules/eu-esa-microwavetbx-sar-op-utilities.jar",
+                "snap/modules/org-esa-snap-snap-core.jar",
+                "snap/modules/org-esa-snap-snap-gpf-ui.jar",
+                "snap/modules/org-esa-snap-snap-gpf.jar"
+              ],
+              "adaptive_goldstein": true
+            },
+            "snaphu": {
+              "size_bytes": 285096,
+              "sha256": "a1ac1f2e43f418ac56220f296813c3bab9469d109eea9a20092f69dc878dd186"
+            }
+          },
+          "wavelength_m": 0.055465764662349676,
+          "inputs": {
+            "reference": {
+              "sha256": "21695cc21885f86c4b002702696fe688176948a0e326a4d689970892260dbee8",
+              "size_bytes": 4740170965,
+              "artifact_id": "insar-b83aa055bcbf4d8b5b433a500a1b1e962126042317327779ef98ffd7eca8c1b8"
+            },
+            "secondary": {
+              "sha256": "1299d117527650adab4ff4b42bc1460afd94d07edea2d1b25f3a10561d537dc5",
+              "size_bytes": 4741563416,
+              "artifact_id": "insar-4e9f353b0df67894395cb958869cf4f1c6dfd6c1b749e1f16dc95b66eb20c97b"
+            }
+          }
+        }
+      }
+    ],
+    "qc": {
+      "minimum_coherence": 0.35,
+      "minimum_valid_fraction": 0.15,
+      "reference_bbox": [
+        18.45,
+        50.113,
+        18.485,
+        50.14
+      ],
+      "transect": [
+        [
+          18.5,
+          50.068
+        ],
+        [
+          18.66,
+          50.046
+        ]
+      ]
+    }
+  },
+  "runtime": {
+    "database": "/home/runner/work/Automated_Workflows/Automated_Workflows/Labs/Lab08/work/katowice/catalogue.sqlite",
+    "workspace": "/home/runner/work/Automated_Workflows/Automated_Workflows/Labs/Lab08/work/katowice",
+    "parameters": {
+      "gpt": "/home/runner/work/_temp/esa/bin/gpt",
+      "snaphu": "/home/runner/work/_temp/snaphu-v2.0.7/bin/snaphu",
+      "dem": "SRTM 1Sec HGT",
+      "coh_range": 10,
+      "coh_azimuth": 3,
+      "goldstein_alpha": 1.0,
+      "subset": [
+        8958,
+        50,
+        8293,
+        2751
+      ],
+      "pixel_spacing_m": 14.0,
+      "threads": 4,
+      "snaphu_tile_rows": 4,
+      "snaphu_tile_cols": 4,
+      "snaphu_overlap": 200
+    },
+    "original_config": "{\n  \"workflow\": \"insar-pair\",\n  \"backend\": \"snap\",\n  \"pair\": {\n    \"reference\": \"2019-12-08\",\n    \"secondary\": \"2019-12-20\"\n  },\n  \"inventory\": \"/home/runner/work/Automated_Workflows/Automated_Workflows/Labs/Lab08/config/insar/katowice_inventory.json\",\n  \"aoi_bbox\": [\n    18.44,\n    49.995,\n    18.8,\n    50.19\n  ],\n  \"qc\": {\n    \"minimum_coherence\": 0.35,\n    \"minimum_valid_fraction\": 0.15,\n    \"reference_bbox\": [\n      18.45,\n      50.113,\n      18.485,\n      50.14\n    ],\n    \"transect\": [\n      [\n        18.5,\n        50.068\n      ],\n      [\n        18.66,\n        50.046\n      ]\n    ]\n  },\n  \"slc_dir\": \"/home/runner/work/Automated_Workflows/Automated_Workflows/Labs/Lab08/data/katowice/slc\",\n  \"snap\": {\n    \"gpt\": \"/home/runner/work/_temp/esa/bin/gpt\",\n    \"snaphu\": \"/home/runner/work/_temp/snaphu-v2.0.7/bin/snaphu\",\n    \"dem\": \"SRTM 1Sec HGT\",\n    \"coh_range\": 10,\n    \"coh_azimuth\": 3,\n    \"goldstein_alpha\": 1.0,\n    \"subset\": [\n      8958,\n      50,\n      8293,\n      2751\n    ],\n    \"pixel_spacing_m\": 14.0,\n    \"threads\": 4,\n    \"snaphu_tile_rows\": 4,\n    \"snaphu_tile_cols\": 4,\n    \"snaphu_overlap\": 200\n  }\n}"
+  }
+}
