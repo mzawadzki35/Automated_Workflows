@@ -1,27 +1,27 @@
-# Lab08 w GitHub Actions
+# Lab 08 in GitHub Actions
 
-[Otwórz Lab08 Katowice InSAR](https://github.com/mzawadzki35/Automated_Workflows/actions/workflows/lab08.yml). Wybierz **Run workflow** na gałęzi **main**. Obliczenia wykonuje zdalny Linux. Nie trzeba instalować SNAP, SNAPHU, WSL ani Dockera na laptopie.
+[Open Lab08 Katowice InSAR](https://github.com/mzawadzki35/Automated_Workflows/actions/workflows/lab08.yml) and select **Run workflow** on the **main** branch. A remote Linux runner handles the processing. You can run the exercise without installing SNAP, SNAPHU, WSL or Docker on your laptop.
 
-| Tryb | Zakres |
+| Mode | What it does |
 |---|---|
-| `probe` | Sprawdza narzędzia i dostęp anonimowy. Nie pobiera pełnych scen. |
-| `december` | Para 8–20 grudnia 2019, obliczenia SNAP, oceny Southwest 0,05 i 0,55, raporty i eksport SQL. |
-| `both` | Dodaje parę 20 grudnia 2019 – 1 stycznia 2020 w tym samym katalogu. Zapis etapów pozwala sprawdzić ponowne użycie sceny z 20 grudnia. |
+| `probe` | Checks the tools and tests anonymous access without downloading full scenes. |
+| `december` | Processes the 8–20 December 2019 pair in SNAP, assesses the southwest area at coherence thresholds of 0.05 and 0.55, generates reports and exports SQL query results. |
+| `both` | Also processes the 20 December 2019–1 January 2020 pair in the same workspace. The stage history shows whether the second pair reused the 20 December scene. |
 
-## Jednorazowe przygotowanie dla december i both
+## One-time setup for `december` and `both`
 
-1. Załóż bezpłatne [konto NASA Earthdata](https://urs.earthdata.nasa.gov/users/new) i aktywuj je. Zaloguj się do [ASF Vertex](https://search.asf.alaska.edu/) i zaakceptuj dostęp ASF, jeśli pojawi się prośba.
-2. W [Earthdata Login](https://urs.earthdata.nasa.gov/) wybierz **Generate Token**. [Instrukcja NASA](https://urs.earthdata.nasa.gov/documentation/for_users/user_token).
-3. Otwórz [sekrety GitHub Actions](https://github.com/mzawadzki35/Automated_Workflows/settings/secrets/actions/new). Ustaw nazwę `EARTHDATA_TOKEN` i wklej sam token jako wartość. Nie umieszczaj go w kodzie, opisie zadania ani w rozmowie. Po zakończeniu możesz usunąć sekret i unieważnić token.
-4. Uruchom tryb **both**, jeśli chcesz sprawdzić ponowne wykorzystanie danych. Każde uruchomienie zaczyna od nowa na osobnym serwerze. Sekret jest przekazywany tylko do kroku pobierania danych.
+1. Create and activate a free [NASA Earthdata account](https://urs.earthdata.nasa.gov/users/new). Sign in to [ASF Vertex](https://search.asf.alaska.edu/) and approve ASF access if prompted.
+2. Select **Generate Token** in [Earthdata Login](https://urs.earthdata.nasa.gov/). See [NASA’s instructions](https://urs.earthdata.nasa.gov/documentation/for_users/user_token).
+3. [Create a GitHub Actions secret](https://github.com/mzawadzki35/Automated_Workflows/settings/secrets/actions/new) named `EARTHDATA_TOKEN`. Paste only the token into the value field. Keep it out of source code, task descriptions and chat messages. After processing, you can delete the secret and revoke the token.
+4. Choose **both** to test data reuse. Each workflow run starts on a fresh runner. Only the download step receives the secret.
 
-## Jak odczytać wynik
+## Inspect the results
 
-Po wykonaniu obliczeń pobierz z sekcji **Artifacts** archiwum **Lab08-Katowice**. Repozytorium jest publiczne. Artefakt obejmuje wyniki ćwiczenia i metadane przetwarzania. Nie zawiera surowych archiwów SLC. Raporty wewnątrz artefaktu mogą mieć odnośniki do rastrów z tymczasowego serwera. Korzystaj z dołączonych grafik, plików CSV i bazy SQLite.
+After processing, download **Lab08-Katowice** from **Artifacts**. This public repository’s artifact contains the exercise results and processing metadata. It excludes the raw SLC archives. Some report links point to rasters on the temporary runner. Use the included figures, CSV files and SQLite database for offline review.
 
-- W `evidence/qc.csv` porównaj próg, liczbę pikseli i status. Obie oceny powinny dotyczyć tego samego attempt_id.
-- W `report_southwest` i `report_southwest_qc055` porównaj wykresy i transect.csv. Udział próbek profilu i pokrycie pikseli obszaru to różne miary.
-- W `evidence/stages.csv` sprawdź stan split_orbit dla 20 grudnia w drugiej parze. Potwierdzeniem jest wpis reused.
-- Otwórz `catalogue.sqlite` i wykonaj pierwsze dwa zapytania z [queries.sql](../lab-insar/queries.sql).
+- In `evidence/qc.csv`, compare the coherence thresholds, usable pixel counts and QC decisions. Both assessments should have the same `attempt_id`.
+- Compare the plots and `transect.csv` files in `report_southwest` and `report_southwest_qc055`. The fraction of valid transect samples and the fraction of usable pixels across the study area measure different things.
+- In `evidence/stages.csv`, find the second pair’s `split_orbit` entry for 20 December. A state of `reused` confirms reuse.
+- Open `catalogue.sqlite` and run the first two queries in [queries.sql](../lab-insar/queries.sql).
 
-Sam sukces trybu probe nie potwierdza wykonania interferogramu. Pełny przebieg wymaga dostępu do danych, orbit i modelu terenu. W razie błędu sprawdź nazwę pierwszego nieudanego kroku. Częściowy artefakt może pochodzić z nieukończonego zadania.
+A successful `probe` confirms the tool checks only. Producing an interferogram requires access to the scenes, orbit files and a digital elevation model. If the run fails, check the first failed step. An incomplete run may still produce a partial artifact.

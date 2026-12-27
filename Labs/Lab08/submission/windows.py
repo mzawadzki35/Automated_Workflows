@@ -57,28 +57,28 @@ def main():
             print("OK", name)
         else:
             ready = False
-            print("Brak lub niepoprawna struktura ZIP:", name)
+            print("Missing or invalid ZIP archive:", name)
             url = "https://datapool.asf.alaska.edu/SLC/SB/" + name
             print(url)
             if args.download and not any(valid(d/name) for d in folders):
                 webbrowser.open_new_tab(url)
     gpt = locate("gpt.exe", args.gpt, [PROGRAMS/d/"bin/gpt.exe" for d in ("esa-snap","snap","SNAP")])
     snaphu = locate("snaphu.exe", args.snaphu, (HOME/".snap/auxdata").glob("**/snaphu.exe"))
-    print("SNAP GPT:", gpt or "brak")
-    print("SNAPHU:", snaphu or "brak")
+    print("SNAP GPT:", gpt or "not found")
+    print("SNAPHU:", snaphu or "not found")
     missing = [m for m in ("numpy","rasterio","matplotlib","fsspec") if not importlib.util.find_spec(m)]
     if missing:
-        print("Brak bibliotek:", ", ".join(missing))
+        print("Missing Python packages:", ", ".join(missing))
         print("python -m pip install -r requirements.txt")
     if not ready or not gpt or not snaphu or missing:
-        sys.exit("Uzupelnij braki i uruchom ponownie. Oba ZIP-y musza byc w jednym folderze.")
+        sys.exit("Resolve the issues above and try again. Keep both ZIP archives in the same folder.")
     if args.run:
         subprocess.run([sys.executable, str(ROOT/"submission/katowice.py"), "--run",
                         "--slc-dir", str(folder.resolve()), "--gpt", str(Path(gpt).resolve()),
                         "--snaphu", str(Path(snaphu).resolve())], cwd=ROOT, check=True)
         print(ROOT/"work/katowice/evidence/comparison.md")
     else:
-        print("Kontrola wstepna OK. Dodaj --run, aby uruchomic przetwarzanie.")
+        print("All checks passed. Add --run to start processing.")
 
 if __name__ == "__main__":
     main()
