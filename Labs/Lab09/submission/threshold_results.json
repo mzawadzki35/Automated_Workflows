@@ -1,0 +1,32 @@
+{
+  "attempts": [
+    {
+      "attempt_id": "attempt-8fee2d116d9e4668a364b662f4d976fe",
+      "threshold": 0.0,
+      "status": "succeeded",
+      "qc": "accepted",
+      "candidate_water_area_m2": 234400.0,
+      "candidate_water_pixels": 586,
+      "observed_area_m2": 4732000.0,
+      "valid_pixels": 11830
+    },
+    {
+      "attempt_id": "attempt-4fd0ec3cd4214a76a227fd86aefac333",
+      "threshold": 0.15,
+      "status": "succeeded",
+      "qc": "accepted",
+      "candidate_water_area_m2": 185200.0,
+      "candidate_water_pixels": 463,
+      "observed_area_m2": 4732000.0,
+      "valid_pixels": 11830
+    }
+  ],
+  "index_equal": true,
+  "valid_mask_equal": true,
+  "lost_pixels": 123,
+  "lost_m2": 49200,
+  "lost_index_range": [
+    0.0008467123261652887,
+    0.14760565757751465
+  ]
+}
