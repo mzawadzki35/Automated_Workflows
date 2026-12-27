@@ -1,6 +1,6 @@
 # Lab 09 · Kraków, 15 June 2025
 
-**Native run and relocation verified.** Docker and the partner handoff remain outstanding. The measurements below come from the supplied Sentinel-2 scene S2C_T34UDA_20250615T095047_L2A. EO Processing 1.4.0 passed the release check on Linux x86-64 with Python 3.12.16, NumPy 2.3.5, Rasterio 1.5.2 and GDAL 3.12.2.
+**Native and Docker comparison passed.** The [GitHub Actions run](https://github.com/mzawadzki35/Automated_Workflows/actions/runs/52137381605) processed S2C_T34UDA_20250615T095047_L2A independently in both environments. Each used EO Processing 1.4.0, Python 3.12.16, NumPy 2.5.5, Rasterio 1.5.2 and GDAL 3.12.2 on Linux x86-64. The maximum absolute MNDWI difference was zero. Both masks and NoData locations matched exactly on the 114 × 110 grid in EPSG:32634.
 
 | MNDWI cutoff | Usable pixels / AOI | Candidate water pixels | Area | QC |
 |---|---:|---:|---:|---|
@@ -11,19 +11,17 @@ The stricter cutoff removed 123 pixels, or 4.92 ha (21.0% of the original candid
 
 ## Relocation evidence
 
-The original directory was renamed before verification. In the copy named “Krakow moved”, the manifest resolves the project root one level above native/batch.json and finds native.sqlite there. The copied report's three raster links and log resolved. The original and moved native reports refer to attempt-8fee2d116d9e4668a364b662f4d976fe. The threshold run used attempt-4fd0ec3cd4214a76a227fd86aefac333.
+The script copied the project to “Krakow moved” and renamed the original before checking it. The container manifest resolves the project root one level above container/batch.json, where container.sqlite resides. The copied report links, database integrity and producing attempt ID passed verification before the report was regenerated.
 
-[SQLite and raster checks](threshold_results.json) · [Moved status](native_status.json) · [Database integrity](integrity.json)
+| Run | Attempt |
+|---|---|
+| Native 0.00 | attempt-cbb6dbda633e4cc982c025bde89038b5 |
+| Container verified after relocation | attempt-7d23cb9260194fdeadf49b142664ddae |
+| Native 0.15 after relocation | attempt-640c1ae94fcd4236b4b1bbfa5a9a1a39 |
 
-## Reproduction and remaining comparison
+[Comparison](docker/comparison.json) · [Moved status](docker/status.json) · [Threshold results](docker/threshold_results.json) · [Integrity](docker/integrity.json)
 
-From Lab09 with EO Processing 1.4 installed, run `bash submission/reproduce.sh --native` for the tested native workflow. For the complete comparison, load the course image or build it from Labs/eo-processing per the [lab instructions](../README.md), then run
-
-```bash
-bash submission/reproduce.sh --docker
-```
-
-Each invocation creates a separate lab09.* directory. The Docker route writes comparison.json, verified_attempt.txt, status.json, integrity.json, threshold_results.json and both doctor outputs there. Check the two environment versions and open the moved container report. The native attempt above cannot substitute for the container attempt.
+Run `bash submission/reproduce.sh --docker` from Lab09 with the course package and image installed. The docker directory contains the outputs from the linked run. The separate JSON files in the submission root document an earlier native-only verification.
 
 ## Las Wolski NDMI handoff
 

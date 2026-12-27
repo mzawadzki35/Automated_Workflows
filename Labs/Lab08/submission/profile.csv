@@ -1,0 +1,3 @@
+name,coherence_min,area_min,endpoints,valid_samples,total_samples,excluded,profile_pct
+Original,0.35,0.15,"[[18.5,50.068],[18.66,50.046]]",,,,
+Southwest,0.05,0.15,"[[18.532,50.049],[18.532,50.012]]",226,300,74,75.33

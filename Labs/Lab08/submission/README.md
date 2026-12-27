@@ -1,23 +1,36 @@
-# Lab 08 · Katowice InSAR
+# Lab 08 · Katowice southwest
 
-**Status** · The graph, both inventories and SQL column names were checked. SNAP GPT, SNAPHU and the three SLC archives were unavailable. The following predictions still need to be tested on radar data.
+**Sentinel-1B · 8–20 December 2019 · ascending track 175 · IW2 · VV**
 
-## Processing and assessment
+The corrected SNAP demonstration provides 226 relative line-of-sight (LOS) values along a 300-point transect. The 74 gaps must remain unobserved. The profile covers 75.33% of the sample locations. The QC criterion of 15% uses all pixels in the analysis area as its denominator, so the profile alone cannot establish the QC outcome.
 
-The first join in [overview.xml](../eo_processing/insar_graphs/overview.xml) is Align (Back-Geocoding). It takes Orbit-ref and Orbit-sec after each image has been split and orbit-corrected. Both pairs use ascending track 175, IW2, VV and SNAP bursts 6–7.
+## Reading the maps and profile
 
-For 8–20 December 2019, increasing the coherence cutoff from 0.35 to 0.55 excludes pixels in [0.35, 0.55). I expect fewer usable samples and possibly longer gaps in the LOS profile. The usable count cannot increase if the reference component stays fixed. The dominant component and median reference are recalculated, so check both before attributing a profile change to motion. The acceptance rule requires at least 15% usable coverage. Fewer than ten reference pixels trigger review if coverage passes.
+The gold transect runs south along 18.532° E from 50.049° N to 50.012° N. The first 0.8 km stays close to the reference, with a small positive excursion. A dark band in the coherence map coincides with the long gap around 0.9–1.5 km. The wrapped phase looks noisy there. A gap may reflect weak coherence, missing unwrapped LOS or a different connected component. The exact reason for each point requires the original transect.csv.
 
-The two assessments should share a processing attempt. Changing the 10 × 3 coherence window would instead alter the interferogram calculation and require a new request. For 20 December–1 January, the 20 December split and orbit correction can be reused if the input, graph, software and cached files still match. Back-geocoding and phase formation depend on both scenes.
+Around 1.8 km, the line reaches approximately −35 mm and then gradually returns to around −7 mm by 3.0 km. Farther south, a tight fringe pattern and a red patch coincide with a short segment reaching approximately −87 mm near 3.7 km. Its proximity to a gap warrants checking the component labels and another date pair before interpreting the magnitude. Negative LOS indicates relative motion away from the sensor under the course convention. A single viewing direction does not establish vertical subsidence.
 
-## Reproduce
+## Why the first profile was blank
 
-From Lab08 in the course environment, run `python submission/katowice.py` to print the required filenames. Put the original ZIPs in `data/katowice/slc/`. With GPT and SNAPHU on PATH, run
+The original reference selected a connected component that did not cover the transect. Across a decorrelated boundary the unwrapping cannot reliably fix the relative number of phase cycles. The updated analysis selects the most frequent eligible component inside a local reference box and subtracts its median LOS. A different area, reference, transect and coherence cutoff were used together. The improvement cannot be attributed to the cutoff alone.
 
-```bash
-python submission/katowice.py --run --january
-```
+| Setting | Original | Southwest |
+|---|---|---|
+| Minimum coherence | 0.35 | 0.05 |
+| Minimum usable AOI fraction | 0.15 | 0.15 |
+| Reference box, west/south/east/north | 18.450, 50.113, 18.485, 50.140 | 18.526, 50.046, 18.536, 50.055 |
+| Profile | Long oblique line | Local north–south line |
 
-Alternatively pass `--gpt "/path/to/gpt" --snaphu "/path/to/snaphu"`. Omit `--january` for December alone. Keep the same workspace to test reuse later. The script uses the local Lab08 package and writes separate runtime configs under work/katowice.
+## SQLite evidence
 
-Inspect [the generated comparison](../work/katowice/evidence/comparison.md) after execution. Keep both report directories with it. The comparison links the phase, coherence, LOS and transect plots. Use the two transect.csv files to locate a gap, then inspect coherence and component membership there. The profile runs from 18.500° E, 50.068° N to 18.660° E, 50.046° N. Compare qc.csv for attempt IDs and usable counts, and stages.csv for the 20 December split_orbit state. These files are generated only after processing.
+[Query](profile.sql) · [Output](profile.csv) · [Rebuild](profile.py)
+
+The standalone table records the two supplied configurations and the count printed on the instructor’s plot. Unknown original counts are NULL. This documents the QC settings independently of the course catalogue. No run ID, processing status or separate 0.55 result was supplied.
+
+## Reassessment of existing outputs
+
+Apply the instructor's Southwest ZIP in Lab08. Run `python submission/profile.py` to recreate the table. On a machine with the existing December workspace, run `python submission/katowice.py --reassess`. If January is current, add `--manifest work/katowice/<saved-December-manifest>.json` using the actual saved name. This runs assess and report at 0.05 and 0.55 for the same geometry and exports evidence from the original catalogue. No new interferogram is needed.
+
+At 0.55 fewer samples should survive if the dominant component stays fixed. The processing attempt should remain the same. A change to the coherence window would change the product itself. For the second pair, the 20 December split and orbit step is eligible for reuse. Confirm the actual state in stages.csv before claiming reuse.
+
+For a new run, the first join in overview.xml is Align (Back-Geocoding). With the original SLC archives, SNAP GPT and SNAPHU installed, use `python submission/katowice.py --run --january` from Lab08. The analysis above uses the instructor's demonstration and does not claim a new SAR run.

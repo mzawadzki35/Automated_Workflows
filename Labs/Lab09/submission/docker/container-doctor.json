@@ -1,0 +1,33 @@
+{
+  "environment": {
+    "policy": "exact_environment_v1",
+    "package": "1.4.0",
+    "python": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "numpy": "2.5.5",
+    "rasterio": "1.5.2",
+    "gdal": "3.12.2",
+    "proj": "9.8.1",
+    "processing_code_sha256": {
+      "common.py": "d0d36981e1e3d93ab14b1fd65dc4dbb4f4cb8f770d185a1a058860c381354c1a",
+      "database.py": "431855b912adeedd33ae39d4031f259e3dc6e333c95d40269dbd66c2881beeb5",
+      "planning.py": "aada705cd1c7ce3c96b25a6f3a7d9bcc93d40631a97f1e35bb674c94d22026b6",
+      "products.py": "543873cd9cef162582640e4b490b7bd7c467ffb6277023be236ebe86f5cbea40",
+      "preparation.py": "4458b2a12c69712ef0646dba16b5fb5404f97b5c36f844907f52ac099afd7883",
+      "runner.py": "e7147c768c6c326ad4efe03e2ffed9331859ef1ef7604335d56efb71dddc7c93",
+      "acquisition.py": "3e69d0b1ec2f67e692e08a84f52671fb45423f273d391eab36dde526e91d6ba6",
+      "range_reader.py": "f2e1ac02569d86c6db275ae3f47d10dc43083d2c1718ceb49246f06023d0547a",
+      "paths.py": "2968551bef15cd36a8b0a898cbe01aa984d99e27fda78bef93344c87a6e31fb1",
+      "schemas/03_processing.sql": "72a1d020ddebe2739d6954631b3511778ac0c084329b06a6ffd8a71a47c142ff",
+      "schemas/04_batches.sql": "f0ff67c6d3012845e6337ce51ea6c0db5f0122855a5574fb4f88723fc4087e44",
+      "schemas/07_project_paths.sql": "41cffe2c96c1d19568c31bfa6947b6ff8fb14ef566ce18111b971297f35b76b2"
+    }
+  },
+  "core": {
+    "version": "1.4.0",
+    "identical_to_release": true,
+    "identical_to_class_release": true,
+    "changed_files": []
+  }
+}
